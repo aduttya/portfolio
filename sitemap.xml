@@ -72,4 +72,24 @@
   </url>
   {% endfor %}
 
+  <url>
+    <loc>https://aduttya.com/resources/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://aduttya.com/github-for-pms/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+{%- for r in site.resources %}{% unless r.status == "soon" %}
+
+  <url>
+    <loc>{{ r.url | absolute_url }}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+{%- endunless %}{% endfor %}
+
 </urlset>

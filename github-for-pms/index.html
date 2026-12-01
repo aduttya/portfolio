@@ -1,0 +1,124 @@
+---
+pillar_slug: github-for-pms
+title: "GitHub for PMs: Running Product Work With AI Agents in One Repo"
+short_title: GitHub for PMs
+description: How I run research, specs, reviews and progress for product, dev and marketing teams out of one GitHub repo, with Claude Code doing the GitHub part so nobody else has to.
+---
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% include head-common.html %}
+  <title>{{ page.title }} — Ajay Yadav</title>
+  <meta name="description" content="{{ page.description }}" />
+  <link rel="canonical" href="https://aduttya.com/github-for-pms/" />
+
+{% include head-meta.html
+     type="article"
+     url="https://aduttya.com/github-for-pms/"
+     title=page.title
+     description=page.description %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://aduttya.com/github-for-pms/#article",
+        "headline": "{{ page.title | escape }}",
+        "description": "{{ page.description | escape }}",
+        "url": "https://aduttya.com/github-for-pms/",
+        "datePublished": "2026-11-30",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "@id": "https://aduttya.com/#person", "name": "Ajay Yadav", "url": "https://aduttya.com/" },
+        "about": ["Product management", "AI agents", "Claude Code", "GitHub"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aduttya.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://aduttya.com/resources/" },
+          { "@type": "ListItem", "position": 3, "name": "GitHub for PMs", "item": "https://aduttya.com/github-for-pms/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+
+{% include site-header.html %}
+
+<main id="main">
+
+  <section class="rp-g rp-light">
+    <div class="rp-wrap">
+      <article>
+        <nav class="rp-crumbs" aria-label="Breadcrumb">
+          <a href="/resources/">Resources</a>{% include icon.html name="crumb" %}<span aria-current="page">GitHub for PMs</span>
+        </nav>
+        <h1 class="rp-display">GitHub for PMs. <span class="rp-dim">How my whole team works out of one repo without ever touching GitHub.</span></h1>
+        <p class="rp-lede">Research, specs, reviews and progress for product, dev and marketing, all in one versioned place. Agents do the work in between, and Claude Code handles the GitHub part.</p>
+        <p class="rp-src">Ajay Yadav &middot; Product &amp; Technical Lead, Flozi &middot; November 2026</p>
+        <hr />
+
+        <div class="rp-blk rp-prose">
+          <h2>Why GitHub, and why it didn't stick</h2>
+          <p>I started my career as a developer and still build a lot. Three years ago I moved into product management, and the job became one loop. Research, define, send to the team, track progress, repeat, across several teams at once.</p>
+          <p>For me GitHub was the obvious home for that loop. I can create files, nest them in folders, keep any kind of data in them, whether text, images or code, and most importantly every change is versioned, so I can go back to any point in any file.</p>
+          <p>The blocker was everyone else. Growth leads, developers and other stakeholders didn't want to use GitHub as a file system. There is no visual editor like Google Docs or Notion, and for anyone who doesn't live in git the whole thing feels like friction.</p>
+
+          <h2>What changed</h2>
+          <p>Tools like Claude Code and Codex turned GitHub and version control into internal infrastructure that people don't touch. Each person connects the repo to Claude or Codex, talks to it, and adds their work. Claude takes care of branches, commits and pull requests behind the scenes.</p>
+          <p>So the repo keeps everything I liked about it, and nobody has to learn git to use it.</p>
+        </div>
+
+        <div class="rp-blk">
+          <h2>The loop now</h2>
+          <ol class="rp-kf">
+            <li><span class="rp-n">01</span><div><h3>An agent does the research</h3><p>It writes its findings into the repo as files, next to the earlier research they build on.</p></div></li>
+            <li><span class="rp-n">02</span><div><h3>I review and define</h3><p>A second agent helps me turn the research into a spec. I make the calls.</p></div></li>
+            <li><span class="rp-n">03</span><div><h3>The team reviews</h3><p>The spec goes out as a pull request, so feedback sits on the exact lines it is about.</p></div></li>
+            <li><span class="rp-n">04</span><div><h3>Developers pull and build</h3><p>They see what to build, with the detail and the reasoning behind it, in the same place as the code.</p></div></li>
+            <li><span class="rp-n">05</span><div><h3>Progress is written back</h3><p>Once something is built, its status is updated in the repo, so I can review what's done before I even open the product.</p></div></li>
+            <li><span class="rp-n">06</span><div><h3>Marketing runs the same loop</h3><p>Growth and SEO work goes through the same repo and the same steps.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="rp-blk">
+          <h2>How my SEO lead works</h2>
+          <ul class="rp-learn">
+            <li>{% include icon.html name="check" %}<span>Pulls from main every morning</span></li>
+            <li>{% include icon.html name="check" %}<span>Checks the task for the day</span></li>
+            <li>{% include icon.html name="check" %}<span>Does the work</span></li>
+            <li>{% include icon.html name="check" %}<span>Opens a pull request at the end of the day, with the details written by Claude</span></li>
+          </ul>
+          <p class="rp-blk-p">He never touches GitHub. Claude does all of it.</p>
+        </div>
+
+        <div class="rp-blk">
+          <h2>What I'm publishing from this</h2>
+          <p class="rp-blk-p">I'm packaging the setup so other teams can run it. The playbook and the plugin are listed in Resources, and more will follow as I write them up.</p>
+          <div class="rp-res-grid rp-res-2">
+            {%- assign items = site.resources | where: "pillar", "github-for-pms" | sort: "date" | reverse %}
+            {%- for r in items limit: 4 %}{% include resource-card.html r=r %}{% endfor %}
+          </div>
+        </div>
+      </article>
+
+      <aside class="rp-side" aria-label="Get the playbook">
+        {% include cover.html kind="brand" brand="playbook" name="GitHub for PMs" %}
+        {% include resource-gate.html id="side-gate" item="github-for-pms-playbook" title="Get the playbook when it's out." ticks="One email when it ships|Free|No newsletter" %}
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+{% include site-close.html cta_h="Want this running for your team? Let's talk." %}
+
+</body>
+</html>

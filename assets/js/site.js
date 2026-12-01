@@ -45,16 +45,19 @@ function store(get, val) {
   var gates = document.querySelectorAll('[data-gate]');
   if (!gates.length) return;
 
-  function download() {
+  /* Resource gates carry their own file (data-file); waitlist gates
+     (data-notify) store the email and download nothing. */
+  function download(gate) {
+    if (gate.hasAttribute('data-notify')) return;
     var a = document.createElement('a');
-    a.href = PAPER_PDF;
+    a.href = gate.getAttribute('data-file') || PAPER_PDF;
     a.download = '';
     document.body.appendChild(a);
     a.click();
     a.remove();
   }
 
-  if (store(true)) gates.forEach(function (g) { g.setAttribute('data-state', 'direct'); });
+  if (store(true)) gates.forEach(function (g) { if (!g.hasAttribute('data-notify')) g.setAttribute('data-state', 'direct'); });
 
   gates.forEach(function (gate) {
     var form = gate.querySelector('form');
@@ -77,18 +80,21 @@ function store(get, val) {
         var fd = new FormData();
         fd.append('email', email);
         fd.append('opt_in', form.querySelector('input[name=opt_in]') && form.querySelector('input[name=opt_in]').checked ? 'yes' : 'no');
-        fd.append('paper', 'beyond-rankings');
+        fd.append('paper', gate.getAttribute('data-item') || 'beyond-rankings');
         fd.append('page', location.pathname);
         try {
           fetch(FORM_ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).catch(function () {});
         } catch (x) {}
       }
 
-      store(false, '1');
-      document.querySelectorAll('[data-gate]').forEach(function (g) { g.setAttribute('data-state', 'done'); });
+      var notify = gate.hasAttribute('data-notify');
+      if (!notify) store(false, '1');
+      document.querySelectorAll('[data-gate]').forEach(function (g) {
+        if (g === gate || (!notify && !g.hasAttribute('data-notify'))) g.setAttribute('data-state', 'done');
+      });
       var done = gate.querySelector('.rp-gate-done');
       if (done) { done.setAttribute('tabindex', '-1'); done.focus({ preventScroll: true }); }
-      download();
+      download(gate);
     });
   });
 })();

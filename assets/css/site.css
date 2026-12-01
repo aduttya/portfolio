@@ -1175,6 +1175,61 @@ body.rp-lock { overflow: hidden; }
 
 .rp-404 { min-height: 70vh; display: flex; align-items: center; border-radius: 0; }
 
+/* ── Resources (hub, resource pages, pillar) ─────────────── */
+
+/* Cover colours per resource type (keys in _data/resource_types.yml). */
+.rp-co-playbook { background: var(--orange); color: var(--ink); }
+.rp-co-playbook::before { background: repeating-linear-gradient(0deg, transparent 0 17px, var(--ink-veil) 17px 18px); }
+.rp-co-plugin { background: var(--rust); color: var(--bone); }
+.rp-co-plugin::before { background: radial-gradient(circle, var(--bone-veil) 1.2px, transparent 1.6px) 0 0 / 14px 14px; }
+.rp-co-template { background: var(--ink); color: var(--bone); }
+.rp-co-template::before { background: linear-gradient(var(--bone-veil-soft) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, var(--bone-veil-soft) 1px, transparent 1px) 0 0 / 22px 22px; }
+
+.rp-badge-soon { background: var(--panel); color: var(--ink-2); }
+
+.rp-res { padding-top: 64px; }
+.rp-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-jump a {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px;
+  border-radius: 999px; background: var(--panel); color: var(--ink);
+  font-size: 14px; font-variation-settings: "wdth" 100, "wght" 550; transition: background .15s, color .15s;
+}
+.rp-jump a:hover { background: var(--ink); color: var(--bone); }
+.rp-jump small { font-size: 12px; color: var(--ink-3); }
+.rp-jump a:hover small { color: var(--bone-3); }
+.rp-res-group { margin-top: 88px; scroll-margin-top: calc(var(--hdr-off) + 24px); }
+.rp-res-group:first-of-type { margin-top: 56px; }
+
+.rp-res-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
+.rp-res-grid .rp-scene { aspect-ratio: 5 / 4; }
+.rp-res-grid.rp-res-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+.rp-res-grid.rp-res-2 h3 { font-size: 19px; }
+
+.rp-proof { margin-top: 16px; padding: 20px 22px; border-radius: 12px; background: var(--panel); }
+.rp-proof p { max-width: 62ch; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+
+.rp-get { text-align: left; }
+.rp-cmd { margin-top: 18px; padding: 14px; border-radius: 10px; background: var(--ink); color: var(--bone); }
+.rp-cmd pre { overflow-x: auto; font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace; font-size: 13px; line-height: 1.6; white-space: pre; }
+.rp-cmd .rp-copy { margin-top: 12px; background: var(--bone); color: var(--ink); }
+.rp-get-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.rp-get > p { margin-top: 14px; font-size: 12.5px; color: var(--ink-3); }
+
+.rp-mini-link { display: grid; gap: 4px; padding: 20px 22px; text-align: left; }
+.rp-mini-link small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-variation-settings: "wdth" 100, "wght" 600; }
+.rp-mini-link strong { font-size: 19px; line-height: 1.25; font-variation-settings: var(--sub); }
+.rp-mini-link .rp-go { margin-top: 6px; }
+.rp-mini-link:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+@media (max-width: 960px) {
+  .rp-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .rp-res-grid, .rp-res-grid.rp-res-2 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .rp-res { padding-top: 40px; }
+  .rp-res-group { margin-top: 64px; }
+}
+
 /* ── Responsive ───────────────────────────────────────────── */
 
 @media (max-width: 1100px) {

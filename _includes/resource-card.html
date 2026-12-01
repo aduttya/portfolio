@@ -1,0 +1,9 @@
+{%- comment -%} Card for one _resources item. Param: r. {%- endcomment -%}
+{%- assign t = site.data.resource_types[include.r.type] -%}
+<a class="rp-gcard" href="{{ include.r.url }}">
+  {% include cover.html kind="brand" brand=include.r.type name=include.r.cover %}
+  <div class="rp-meta">{% if include.r.status == "soon" %}<span class="rp-badge rp-badge-soon">Soon</span>{% else %}<span class="rp-badge">Free</span>{% endif %}<span>{{ t.label }} &middot; {{ include.r.format }}</span></div>
+  <h3>{{ include.r.title }}</h3>
+  <p>{{ include.r.description }}</p>
+  <span class="rp-go">{% if include.r.status == "soon" %}See what's coming{% else %}{{ t.cta }}{% endif %} {% include icon.html name="arrow" %}</span>
+</a>

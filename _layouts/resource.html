@@ -1,0 +1,181 @@
+{%- comment -%}
+  One page per item in the _resources collection (/resources/<slug>/).
+  Front matter:
+    title, description, date
+    type      playbook | plugin | template  (see _data/resource_types.yml)
+    format    short line, e.g. "PDF · 18 pages" or "Claude Code plugin"
+    status    live | soon
+    gated     true = email before download (big PDFs). Plugins and
+              templates stay open.
+    file      download URL, e.g. /downloads/x.pdf
+    repo      GitHub URL
+    install   one or more shell/Claude lines, shown with a copy button
+    inside    list of "what's inside" lines
+    proof     how I use it, one or two sentences with a real result
+    pillar    slug of the pillar page it belongs to, e.g. github-for-pms
+    cover     short name printed on the card cover
+    tags      chips
+  The markdown body is the long description.
+{%- endcomment -%}
+{%- assign rtype = site.data.resource_types[page.type] -%}
+{%- assign soon = false -%}{%- if page.status == "soon" -%}{%- assign soon = true -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% include head-common.html %}
+  <title>{{ page.seo_title | default: page.title }} — Ajay Yadav</title>
+  <meta name="description" content="{{ page.description }}" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  {%- if soon %}
+  <meta name="robots" content="noindex" />
+  {%- endif %}
+  {%- assign social_url = page.url | absolute_url -%}
+{% include head-meta.html
+     type="website"
+     url=social_url
+     title=page.title
+     description=page.description
+     image=page.og_image
+     image_alt=page.og_image_alt %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "{% if page.type == 'plugin' %}SoftwareSourceCode{% else %}CreativeWork{% endif %}",
+        "name": "{{ page.title | escape }}",
+        "description": "{{ page.description | escape }}",
+        "url": "{{ page.url | absolute_url }}",
+        {%- if page.repo %}
+        "codeRepository": "{{ page.repo }}",
+        {%- endif %}
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "datePublished": "{{ page.date | date_to_xmlschema }}",
+        "author": { "@type": "Person", "@id": "https://aduttya.com/#person", "name": "Ajay Yadav", "url": "https://aduttya.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aduttya.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://aduttya.com/resources/" },
+          { "@type": "ListItem", "position": 3, "name": "{{ page.title | escape }}", "item": "{{ page.url | absolute_url }}" }
+        ]
+      }
+    ]
+  }
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+
+{% include site-header.html %}
+
+<main id="main">
+
+  <section class="rp-g rp-light">
+    <div class="rp-wrap">
+      <article>
+        <nav class="rp-crumbs" aria-label="Breadcrumb">
+          <a href="/resources/">Resources</a>{% include icon.html name="crumb" %}<a href="/resources/#{{ page.type }}">{{ rtype.plural }}</a>{% include icon.html name="crumb" %}<span aria-current="page">{{ page.cover | default: page.title }}</span>
+        </nav>
+        <h1 class="rp-display">{{ page.title }}</h1>
+        <p class="rp-lede">{{ page.description }}</p>
+        <p class="rp-src">{{ rtype.label }} &middot; {{ page.format }}{% if soon %} &middot; Coming soon{% else %} &middot; {{ page.date | date: "%B %Y" }}{% endif %}</p>
+        <hr />
+
+        {%- if page.inside %}
+        <div class="rp-blk">
+          <h2>What's inside</h2>
+          <ul class="rp-learn">
+            {%- for line in page.inside %}
+            <li>{% include icon.html name="check" %}<span>{{ line }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+
+        {%- if content != "" %}
+        <div class="rp-blk rp-prose">
+          {{ content }}
+        </div>
+        {%- endif %}
+
+        {%- if page.proof %}
+        <div class="rp-blk">
+          <h2>How I use it</h2>
+          <div class="rp-proof"><p>{{ page.proof }}</p></div>
+        </div>
+        {%- endif %}
+
+        {%- if page.tags %}
+        <div class="rp-blk">
+          <div class="rp-chips">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>
+        </div>
+        {%- endif %}
+      </article>
+
+      <aside class="rp-side" aria-label="Get this {{ rtype.label | downcase }}">
+        {% include cover.html kind="brand" brand=page.type name=page.cover %}
+
+        {%- if soon %}
+        {% include resource-gate.html id="side-gate" item=page.slug title="Coming soon." ticks="One email when it ships|Free|No newsletter" %}
+        {%- elsif page.gated and page.file %}
+        {% include resource-gate.html id="side-gate" item=page.slug file=page.file title=rtype.cta note=page.format ticks="Instant download|Free|No newsletter" %}
+        {%- else %}
+        <div class="rp-dl rp-get">
+          <h3>{{ rtype.cta }}</h3>
+          {%- if page.install %}
+          <div class="rp-cmd">
+            <pre id="install-cmd"><code>{{ page.install | strip | escape }}</code></pre>
+            <button class="rp-btn rp-dark rp-copy" type="button" data-copy="install-cmd">Copy</button>
+          </div>
+          {%- endif %}
+          <div class="rp-get-acts">
+            {%- if page.file %}<a class="rp-btn rp-dark" href="{{ page.file }}" download>Download</a>{% endif %}
+            {%- if page.repo %}<a class="rp-btn {% if page.file %}rp-line{% else %}rp-dark{% endif %}" href="{{ page.repo }}" target="_blank" rel="noopener">View on GitHub</a>{% endif %}
+          </div>
+          <p>Free and open source.</p>
+        </div>
+        {%- endif %}
+
+        {%- if page.pillar %}
+        {%- assign pil = site.pages | where: "pillar_slug", page.pillar | first %}
+        {%- if pil %}
+        <a class="rp-dl rp-mini-link" href="{{ pil.url }}">
+          <small>Part of</small>
+          <strong>{{ pil.short_title | default: pil.title }}</strong>
+          <span class="rp-go">Read the story {% include icon.html name="arrow" %}</span>
+        </a>
+        {%- endif %}
+        {%- endif %}
+      </aside>
+    </div>
+  </section>
+
+  {%- assign others = site.resources | where_exp: "r", "r.url != page.url" | sort: "date" | reverse %}
+  {%- if others.size > 0 %}
+  <section class="rp-rel rp-light" aria-labelledby="rel-h">
+    <div class="rp-wrap">
+      <div class="rp-rel-top">
+        <div class="rp-sec-head">
+          <h2 id="rel-h" class="rp-display">More resources</h2>
+          <a class="rp-link" href="/resources/">All resources →</a>
+        </div>
+        <div class="rp-res-grid">
+          {%- for r in others limit: 3 %}{% include resource-card.html r=r %}{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+</main>
+
+{% include site-close.html %}
+
+</body>
+</html>

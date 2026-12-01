@@ -1,0 +1,57 @@
+{%- comment -%}
+  Email gate for any resource. Same states and styles as paper-gate.html
+  (form / done / direct), driven by the same code in site.js.
+  Params:
+    id     unique per page
+    item   slug sent with the email, e.g. "github-for-pms-playbook"
+    file   the download URL. Leave empty for a waitlist ("notify") gate:
+           the email is stored, nothing downloads.
+    title  card heading
+    note   one line under the heading in the direct state
+    ticks  up to three short lines, separated by "|"
+{%- endcomment -%}
+{%- assign gid = include.id | default: "rgate" -%}
+{%- assign ticks = include.ticks | default: "" | split: "|" -%}
+<div class="rp-dl" data-gate data-item="{{ include.item }}"{% if include.file %} data-file="{{ include.file }}"{% else %} data-notify{% endif %}>
+  <div class="rp-gate-form">
+    <h3>{{ include.title }}</h3>
+    <form novalidate>
+      <div class="rp-field">
+        <input id="{{ gid }}-email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Your email" aria-describedby="{{ gid }}-err" required />
+        <button class="rp-btn rp-dark" type="submit">{% if include.file %}Download{% else %}Notify me{% endif %}</button>
+      </div>
+      <p class="rp-err" id="{{ gid }}-err" role="alert"></p>
+      {%- if ticks.size > 0 %}
+      <div class="rp-ticks">
+        {%- for t in ticks %}<span>{% include icon.html name="check" %}{{ t | strip }}</span>{% endfor %}
+      </div>
+      {%- endif %}
+      <div class="rp-opt">
+        <label class="rp-check"><input type="checkbox" name="opt_in" value="yes" /><span>Email me when I publish new resources.</span></label>
+        <small>Your email is only used for this. Unsubscribe any time.</small>
+      </div>
+    </form>
+  </div>
+  <div class="rp-gate-done" aria-live="polite">
+    {%- if include.file %}
+    <h3>Downloading…</h3>
+    <p><a class="rp-link" href="{{ include.file }}" download>Click here if it didn't start</a></p>
+    {%- else %}
+    <h3>You're on the list.</h3>
+    <p>I'll email you once when it's out.</p>
+    {%- endif %}
+  </div>
+  {%- if include.file %}
+  <div class="rp-gate-direct">
+    <h3>{{ include.title }}</h3>
+    {%- if include.note %}<p>{{ include.note }}</p>{% endif %}
+    <a class="rp-btn rp-dark" href="{{ include.file }}" download>Download</a>
+  </div>
+  {%- else %}
+  <div class="rp-gate-direct">
+    <h3>{{ include.title }}</h3>
+    <p>Not out yet. Email me and I'll send it when it is.</p>
+    <a class="rp-btn rp-dark" href="mailto:anjayyadaav379@gmail.com?subject={{ include.item | uri_escape }}">Email me</a>
+  </div>
+  {%- endif %}
+</div>

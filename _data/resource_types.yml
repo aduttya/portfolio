@@ -1,0 +1,19 @@
+# Resource types, in the order the /resources/ hub shows them.
+# Add a new kind of thing by adding an entry here, then use its key as
+# `type:` in a _resources file. Each type also needs a cover colour:
+# .rp-co-<key> in assets/css/site.css.
+playbook:
+  label: Playbook
+  plural: Playbooks
+  cta: Get the playbook
+  blurb: Long-form PDFs on how I run the work, step by step.
+plugin:
+  label: Plugin
+  plural: Plugins
+  cta: Install the plugin
+  blurb: Claude Code plugins you install with one command.
+template:
+  label: Template
+  plural: Templates
+  cta: Get the template
+  blurb: Repo and doc structures you can copy and start from.

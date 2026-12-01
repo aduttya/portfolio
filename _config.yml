@@ -13,6 +13,15 @@ kramdown:
   hard_wrap: false
   syntax_highlighter: rouge
 
+collections:
+  resources:
+    output: true
+    permalink: /resources/:name/
+
+defaults:
+  - scope: { path: "", type: resources }
+    values: { layout: resource }
+
 exclude:
   - PLAN.md
   - SEO.md
