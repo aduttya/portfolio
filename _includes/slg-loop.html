@@ -1,0 +1,44 @@
+{%- comment -%}
+  Signal-Led Growth loop. Aim is set once and feeds the five stage cycle.
+  Params: current = stage slug to highlight (optional); size = "lg" | "sm".
+  Geometry generated: centre 210,290, radius 150, node radius 40.
+{%- endcomment -%}
+{%- assign base = site.data.slg.base -%}
+<svg class="slg-dia slg-dia-{{ include.size | default: 'lg' }}" viewBox="0 0 420 462" role="img" aria-labelledby="slg-dia-t">
+  <title id="slg-dia-t">The Signal-Led Growth loop. Aim is set once, then Collect, Filter, Find, Engage and Refine repeat, with Refine feeding back into Collect.</title>
+  <defs><marker id="slg-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle class="slg-dia-ring" cx="210" cy="290.0" r="150"/>
+  <path class="slg-dia-arc" d="M261.3 149.0 A150 150 0 0 1 328.2 197.7" marker-end="url(#slg-ah)"/>
+  <path class="slg-dia-arc" d="M359.9 295.2 A150 150 0 0 1 334.4 373.9" marker-end="url(#slg-ah)"/>
+  <path class="slg-dia-arc" d="M251.3 434.2 A150 150 0 0 1 168.7 434.2" marker-end="url(#slg-ah)"/>
+  <path class="slg-dia-arc" d="M85.6 373.9 A150 150 0 0 1 60.1 295.2" marker-end="url(#slg-ah)"/>
+  <path class="slg-dia-arc slg-dia-back" d="M91.8 197.7 A150 150 0 0 1 158.7 149.0" marker-end="url(#slg-ah)"/>
+  <path class="slg-dia-arc slg-dia-in" d="M210 66 V96.0" marker-end="url(#slg-ah)"/>
+  <a href="{{ base }}aim/" class="slg-dia-node slg-dia-aim{% if include.current == 'aim' %} is-on{% endif %}"{% if include.current == 'aim' %} aria-current="page"{% endif %}>
+    <rect x="150" y="18" width="120" height="48" rx="24"/>
+    <text x="210" y="38" class="slg-dia-n">01</text><text x="210" y="55" class="slg-dia-l">Aim</text>
+  </a>
+  <text x="290" y="46" class="slg-dia-note">set once</text>
+  <a href="{{ base }}collect/" class="slg-dia-node{% if include.current == 'collect' %} is-on{% endif %}"{% if include.current == 'collect' %} aria-current="page"{% endif %}>
+    <circle cx="210.0" cy="140.0" r="40"/>
+    <text x="210.0" y="135.0" class="slg-dia-n">02</text><text x="210.0" y="153.0" class="slg-dia-l">Collect</text>
+  </a>
+  <a href="{{ base }}filter/" class="slg-dia-node{% if include.current == 'filter' %} is-on{% endif %}"{% if include.current == 'filter' %} aria-current="page"{% endif %}>
+    <circle cx="352.7" cy="243.6" r="40"/>
+    <text x="352.7" y="238.6" class="slg-dia-n">03</text><text x="352.7" y="256.6" class="slg-dia-l">Filter</text>
+  </a>
+  <a href="{{ base }}find/" class="slg-dia-node{% if include.current == 'find' %} is-on{% endif %}"{% if include.current == 'find' %} aria-current="page"{% endif %}>
+    <circle cx="298.2" cy="411.4" r="40"/>
+    <text x="298.2" y="406.4" class="slg-dia-n">04</text><text x="298.2" y="424.4" class="slg-dia-l">Find</text>
+  </a>
+  <a href="{{ base }}engage/" class="slg-dia-node{% if include.current == 'engage' %} is-on{% endif %}"{% if include.current == 'engage' %} aria-current="page"{% endif %}>
+    <circle cx="121.8" cy="411.4" r="40"/>
+    <text x="121.8" y="406.4" class="slg-dia-n">05</text><text x="121.8" y="424.4" class="slg-dia-l">Engage</text>
+  </a>
+  <a href="{{ base }}refine/" class="slg-dia-node{% if include.current == 'refine' %} is-on{% endif %}"{% if include.current == 'refine' %} aria-current="page"{% endif %}>
+    <circle cx="67.3" cy="243.6" r="40"/>
+    <text x="67.3" y="238.6" class="slg-dia-n">06</text><text x="67.3" y="256.6" class="slg-dia-l">Refine</text>
+  </a>
+  <text x="210" y="284.0" class="slg-dia-c">Repeat</text>
+  <text x="210" y="304.0" class="slg-dia-c2">every month</text>
+</svg>

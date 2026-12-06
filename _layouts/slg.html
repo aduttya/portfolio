@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% include head-common.html %}
+  {%- comment -%}
+    Signal-Led Growth hub: overview, six stage pages and an in practice page, all on
+    this layout. Stage order lives in _data/slg.yml. Front matter:
+      kind      overview | stage | case
+      stage     stage slug (stage pages only)
+      h1, dim   headline and its dimmed second half
+      lede      intro paragraph under the headline
+  {%- endcomment -%}
+  {%- assign hub = site.data.slg -%}
+  {%- assign stages = hub.stages -%}
+  {%- assign page_url = page.url | absolute_url -%}
+  <title>{{ page.title }} | Ajay Yadav</title>
+  <meta name="description" content="{{ page.description }}" />
+  <link rel="canonical" href="{{ page_url }}" />
+  {%- comment -%} Overview and in practice pages are public. Stage pages stay noindex until live: true in _data/slg.yml. {%- endcomment -%}
+  {%- if page.kind == "stage" %}{% unless hub.live %}
+  <meta name="robots" content="noindex" />
+  {%- endunless %}{% endif %}
+
+{% include head-meta.html
+     type="article"
+     url=page_url
+     title=page.title
+     description=page.description %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "{{ page_url }}#article",
+        "headline": "{{ page.title | escape }}",
+        "description": "{{ page.description | escape }}",
+        "url": "{{ page_url }}",
+        "datePublished": "2026-12-06",
+        "inLanguage": "en",
+        {%- unless page.kind == "overview" %}
+        "isPartOf": { "@type": "CreativeWork", "name": "Signal-Led Growth", "url": "https://aduttya.com{{ hub.base }}" },
+        {%- endunless %}
+        "author": { "@type": "Person", "@id": "https://aduttya.com/#person", "name": "Ajay Yadav", "url": "https://aduttya.com/" },
+        "about": ["Signal-Led Growth", "Google Search Console", "B2B lead generation", "SEO", "AEO"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aduttya.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Signal-Led Growth", "item": "https://aduttya.com{{ hub.base }}" }
+          {%- unless page.kind == "overview" %},
+          { "@type": "ListItem", "position": 3, "name": "{{ page.short | escape }}", "item": "{{ page_url }}" }
+          {%- endunless %}
+        ]
+      }
+      {%- if page.faq %},
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for f in page.faq %}
+          { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      }
+      {%- endif %}
+    ]
+  }
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+
+{% include site-header.html %}
+
+{%- comment -%} Work out where this page sits in the reading order. {%- endcomment -%}
+{%- assign idx = -1 -%}
+{%- for s in stages -%}{%- if s.slug == page.stage -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign last = stages.size | minus: 1 -%}
+
+<main id="main">
+{%- if page.kind == "overview" %}
+{{ content }}
+{%- elsif page.kind == "case" %}
+{% include slg-practice.html %}
+{%- else %}
+  <section class="rp-g rp-light slg">
+    <div class="rp-wrap">
+      <article>
+        <nav class="rp-crumbs" aria-label="Breadcrumb">
+          <a href="{{ hub.base }}">Signal-Led Growth</a>{% include icon.html name="crumb" %}<span aria-current="page">{{ page.short }}</span>
+        </nav>
+        {%- if page.kind == "stage" %}
+        <span class="rp-eyebrow slg-eye">Stage {{ stages[idx].n }} of 06</span>
+        {%- else %}
+        <span class="rp-eyebrow slg-eye">In practice</span>
+        {%- endif %}
+        <h1 class="rp-display">{{ page.h1 }}{% if page.dim %} <span class="rp-dim">{{ page.dim }}</span>{% endif %}</h1>
+        {%- if page.lede %}
+        <p class="rp-lede">{{ page.lede }}</p>
+        {%- endif %}
+        <p class="rp-src">Ajay Yadav &middot; Growth Lead, Neue World &middot; December 2026</p>
+        <hr />
+
+        <div class="rp-prose slg-body">
+          {{ content }}
+        </div>
+
+        <nav class="rp-xp-next slg-next" aria-label="Keep reading">
+          {%- if page.kind == "stage" %}
+            {%- if idx == 0 %}
+          <a class="rp-xp-go" href="{{ hub.base }}">
+            <span class="rp-eyebrow">Back</span>
+            <strong>Overview</strong>
+            <span class="rp-go">Read {% include icon.html name="right" %}</span>
+          </a>
+            {%- else %}{% assign p = idx | minus: 1 %}{% assign s = stages[p] %}
+          <a class="rp-xp-go" href="{{ hub.base }}{{ s.slug }}/">
+            <span class="rp-eyebrow">Previous, stage {{ s.n }}</span>
+            <strong>{{ s.name }}</strong>
+            <span class="rp-go">Read {% include icon.html name="right" %}</span>
+          </a>
+            {%- endif %}
+            {%- if idx == last %}
+          <a class="rp-xp-go" href="{{ hub.base }}in-practice/apex-insights/">
+            <span class="rp-eyebrow">See it on real data</span>
+            <strong>Apex Insights, in practice</strong>
+            <span class="rp-go">Read {% include icon.html name="right" %}</span>
+          </a>
+            {%- else %}{% assign n = idx | plus: 1 %}{% assign s = stages[n] %}
+          <a class="rp-xp-go" href="{{ hub.base }}{{ s.slug }}/">
+            <span class="rp-eyebrow">Next, stage {{ s.n }}</span>
+            <strong>{{ s.name }}</strong>
+            <span class="rp-go">Read {% include icon.html name="right" %}</span>
+          </a>
+            {%- endif %}
+          {%- else %}
+          <a class="rp-xp-go" href="{{ hub.base }}{{ stages[0].slug }}/">
+            <span class="rp-eyebrow">Run it yourself</span>
+            <strong>Start with stage 01, Aim</strong>
+            <span class="rp-go">Read {% include icon.html name="right" %}</span>
+          </a>
+          <a class="rp-xp-go" href="{{ hub.base }}">
+            <span class="rp-eyebrow">The method</span>
+            <strong>Signal-Led Growth overview</strong>
+            <span class="rp-go">Read {% include icon.html name="right" %}</span>
+          </a>
+          {%- endif %}
+        </nav>
+      </article>
+
+      <aside class="rp-side slg-side" aria-label="The loop">
+        <div class="slg-loop rp-ink">
+          <a class="slg-loop-h" href="{{ hub.base }}">
+            <span class="rp-eyebrow">The loop</span>
+            <strong>Signal-Led Growth</strong>
+          </a>
+          {% include slg-loop.html current=page.stage size="sm" %}
+          <ol class="slg-list">
+            {%- for s in stages %}
+            <li><a href="{{ hub.base }}{{ s.slug }}/"{% if s.slug == page.stage %} aria-current="page"{% endif %}>
+              <span class="slg-n">{{ s.n }}</span>
+              <span><b>{{ s.name }}</b><small>{{ s.line }}</small></span>
+            </a></li>
+            {%- endfor %}
+          </ol>
+          <p class="slg-back slg-list">{% include icon.html name="left" %} Refine feeds back into Collect</p>
+          <a class="slg-case" href="{{ hub.base }}in-practice/apex-insights/"{% if page.kind == "case" %} aria-current="page"{% endif %}>
+            <span class="rp-eyebrow">In practice</span>
+            <strong>Apex Insights, on 16 months of Search Console data</strong>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+{%- endif %}
+</main>
+
+{% include site-close.html cta_h="Want to find the buyers already searching for you? Let's talk." %}
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+{%- comment -%}
+  "In practice" template for Signal-Led Growth. One band per stage, the stage
+  pinned on the left. Driven entirely by front matter; any block left out is
+  skipped. Fields: stats, brief, collect, filter, find, engage, refine, lesson,
+  case_study. See signal-led-growth/apex-insights.md for a full example.
+{%- endcomment -%}
+{%- assign hub = site.data.slg -%}
+{%- assign st = hub.stages -%}
+{%- capture ext %}<span class="sr-only"> (opens in a new tab)</span>{% include icon.html name="arrow" %}{% endcapture -%}
+
+  <section class="rp-light slp-hero">
+    <div class="rp-wrap">
+      <nav class="rp-crumbs" aria-label="Breadcrumb">
+        <a href="{{ hub.base }}">Signal-Led Growth</a>{% include icon.html name="crumb" %}<span aria-current="page">{{ page.short }}</span>
+      </nav>
+      <span class="rp-eyebrow slp-eye">In practice</span>
+      <h1 class="rp-display">{{ page.h1 }}{% if page.dim %} <span class="rp-dim">{{ page.dim }}</span>{% endif %}</h1>
+      {%- if page.lede %}
+      <p class="rp-lede">{{ page.lede }}</p>
+      {%- endif %}
+      <p class="rp-src">Ajay Yadav &middot; Growth Lead, Neue World &middot; December 2026{% if page.case_study %} &middot; <a class="rp-link" href="{{ page.case_study }}">Read how the site was built</a>{% endif %}</p>
+      {%- if page.stats %}
+      <dl class="slp-stats{% if page.stats_flow %} is-flow{% endif %}">
+        {%- for s in page.stats %}
+        <div><dt>{{ s.l }}</dt><dd>{{ s.n }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+    </div>
+  </section>
+
+  <div class="rp-light slp">
+    <div class="rp-wrap">
+
+      {%- if page.brief %}
+      {%- assign b = page.brief %}
+      <section class="slp-band" id="st-aim" aria-labelledby="slp-h-aim">
+        <div class="slp-rail"><span class="slg-n">{{ st[0].n }}</span><b>{{ st[0].name }}</b><small>The brief</small></div>
+        <div class="slp-body">
+          <h2 class="slp-h" id="slp-h-aim">{{ b.objective }}</h2>
+          <div class="slp-brief">
+            <div><span class="slp-k">Why</span><p>{{ b.why }}</p></div>
+            {%- if b.reach %}<div><span class="slp-k">People to reach</span><p class="slg-chips">{% for r in b.reach %}<i>{{ r }}</i>{% endfor %}</p></div>{% endif %}
+            {%- if b.serve %}<div><span class="slp-k">Who it serves</span><p>{{ b.serve }}</p></div>{% endif %}
+          </div>
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.collect %}
+      {%- assign c = page.collect %}
+      {%- assign max = 1 %}{% for p in c.pages %}{% if p.impr > max %}{% assign max = p.impr %}{% endif %}{% endfor %}
+      <section class="slp-band" id="st-collect" aria-labelledby="slp-h-collect">
+        <div class="slp-rail"><span class="slg-n">{{ st[1].n }}</span><b>{{ st[1].name }}</b><small>The pages</small></div>
+        <div class="slp-body">
+          <h2 class="slp-h" id="slp-h-collect">{{ c.heading }}</h2>
+          {%- if c.text %}<p class="slp-p">{{ c.text }}</p>{% endif %}
+          <ul class="slp-bars">
+            {%- for p in c.pages %}
+            {%- assign w = p.impr | times: 100 | divided_by: max %}{% if w < 1 %}{% assign w = 1 %}{% endif %}
+            {%- assign rate = p.queries | times: 100 | divided_by: p.impr %}
+            <li{% if p.pick %} class="is-pick"{% endif %}>
+              <code>{{ p.path }}</code>
+              <span class="slp-track"><em style="width:{{ w }}%"></em></span>
+              <span class="slp-num"><b>{{ p.impr }}</b> impressions</span>
+              <span class="slp-num"><b>{{ p.queries }}</b> queries</span>
+              <span class="slp-rate"><b>{{ rate }}</b> queries per 100 impressions</span>
+              {%- if p.note %}<small>{{ p.note }}</small>{% endif %}
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.filter %}
+      {%- assign f = page.filter %}
+      <section class="slp-band" id="st-filter" aria-labelledby="slp-h-filter">
+        <div class="slp-rail"><span class="slg-n">{{ st[2].n }}</span><b>{{ st[2].name }}</b><small>The clusters</small></div>
+        <div class="slp-body">
+          <h2 class="slp-h" id="slp-h-filter">{{ f.heading }}</h2>
+          {%- if f.text %}<p class="slp-p">{{ f.text }}</p>{% endif %}
+          <div class="slp-tabs">
+            {%- for cl in f.clusters %}
+            <input class="slp-tab-in sr-only" type="radio" name="slp-cl" id="slp-cl-{{ forloop.index }}"{% if forloop.first %} checked{% endif %} />
+            {%- endfor %}
+            <div class="slp-tablist">
+              {%- for cl in f.clusters %}
+              <label for="slp-cl-{{ forloop.index }}">{{ cl.name }} <small>{{ cl.queries.size }}</small></label>
+              {%- endfor %}
+            </div>
+            <div class="slp-panels">
+              {%- for cl in f.clusters %}
+              {%- assign qmax = 1 %}{% for q in cl.queries %}{% if q.n > qmax %}{% assign qmax = q.n %}{% endif %}{% endfor %}
+              <div class="slp-panel">
+                <p class="slp-panel-h"><b>{{ cl.name }}</b> {{ cl.line }}</p>
+                <ol class="slp-q">
+                  {%- for q in cl.queries %}
+                  {%- assign qw = q.n | times: 100 | divided_by: qmax %}
+                  <li><span>{{ q.q }}</span><i><em style="width:{{ qw }}%"></em></i><b>{{ q.n }}</b></li>
+                  {%- endfor %}
+                </ol>
+              </div>
+              {%- endfor %}
+            </div>
+          </div>
+          {%- if f.set_aside %}<p class="slp-aside"><span class="slp-k">Set aside</span> {{ f.set_aside }}</p>{% endif %}
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.find %}
+      {%- assign fd = page.find %}
+      <section class="slp-band" id="st-find" aria-labelledby="slp-h-find">
+        <div class="slp-rail"><span class="slg-n">{{ st[3].n }}</span><b>{{ st[3].name }}</b><small>The people</small></div>
+        <div class="slp-body">
+          <h2 class="slp-h" id="slp-h-find">{{ fd.heading }}</h2>
+          {%- if fd.text %}<p class="slp-p">{{ fd.text }}</p>{% endif %}
+          <ul class="slp-people">
+            {%- for p in fd.people %}
+            <li>
+              <span class="slg-pill">{{ p.cluster }}</span>
+              <b>{{ p.name }}</b>
+              <small>{{ p.who }}</small>
+              <blockquote>&ldquo;{{ p.said }}&rdquo;{% if p.translated %} <span>Translated</span>{% endif %}</blockquote>
+              {%- if p.about %}<p>{{ p.about }}</p>{% endif %}
+              <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.source }}{% if p.date %} &middot; {{ p.date }}{% endif %}{{ ext }}</a>
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- if fd.notes %}
+          <ul class="slp-notes">
+            {%- for n in fd.notes %}
+            <li><span class="slp-k">{{ n.cluster }}</span><p>{{ n.text }}</p></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.engage %}
+      {%- assign e = page.engage %}
+      <section class="slp-band" id="st-engage" aria-labelledby="slp-h-engage">
+        <div class="slp-rail"><span class="slg-n">{{ st[4].n }}</span><b>{{ st[4].name }}</b><small>The match</small></div>
+        <div class="slp-body">
+          <h2 class="slp-h" id="slp-h-engage">{{ e.heading }}</h2>
+          {%- if e.text %}<p class="slp-p">{{ e.text }}</p>{% endif %}
+          {%- if e.matches %}
+          <ol class="slp-match">
+            <li class="slp-match-h" aria-hidden="true"><span>Who has the need</span><i></i><span>Team asking for them</span></li>
+            {%- for m in e.matches %}
+            <li><span><b>{{ m.person }}</b><small>{{ m.why }}</small></span><i aria-hidden="true"></i><span class="slp-match-t">{{ m.team }}</span></li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+          {%- if e.teams %}
+          <ul class="slp-teams">
+            {%- for t in e.teams %}
+            <li>
+              <b>{{ t.name }}</b>
+              <small>{{ t.about }}</small>
+              <blockquote>&ldquo;{{ t.ask }}&rdquo;{% if t.translated %} <span>Translated</span>{% endif %}</blockquote>
+              <a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.source }}{% if t.date %} &middot; {{ t.date }}{% endif %}{{ ext }}</a>
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          {%- if e.close %}<p class="slp-close">{{ e.close }}</p>{% endif %}
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.refine %}
+      {%- assign r = page.refine %}
+      <section class="slp-band" id="st-refine" aria-labelledby="slp-h-refine">
+        <div class="slp-rail"><span class="slg-n">{{ st[5].n }}</span><b>{{ st[5].name }}</b><small>What happened next</small></div>
+        <div class="slp-body">
+          <h2 class="slp-h" id="slp-h-refine">{{ r.heading }}</h2>
+          {%- if r.text %}<p class="slp-p">{{ r.text }}</p>{% endif %}
+          {%- if r.items %}
+          <ol class="slp-match">
+            {%- for i in r.items %}
+            <li><span><b>&ldquo;{{ i.asked }}&rdquo;</b></span><i aria-hidden="true"></i><span class="slp-match-t">{{ i.became }}</span></li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+        </div>
+      </section>
+      {%- endif %}
+
+      {{ content }}
+    </div>
+  </div>
+
+  {%- if page.lesson %}
+  <section class="rp-ink slp-lesson">
+    <div class="rp-wrap">
+      <span class="rp-eyebrow">What this shows</span>
+      <p class="rp-display">{{ page.lesson }}</p>
+      <div class="slp-lesson-go">
+        <a class="rp-btn" href="{{ hub.base }}#st-{{ st[0].slug }}">Run it yourself, start with {{ st[0].name }} {% include icon.html name="right" %}</a>
+        <a class="rp-btn rp-ghost" href="{{ hub.base }}">Signal-Led Growth overview {% include icon.html name="right" %}</a>
+      </div>
+    </div>
+  </section>
+  {%- endif %}

@@ -1,0 +1,79 @@
+# Signal-Led Growth hub. Stage order drives the loop diagram, side navigator and prev/next links.
+# Set live: true once the hub is reviewed: pages drop noindex and join the sitemap.
+live: false
+base: /signal-led-growth/
+stages:
+  - n: "01"
+    slug: aim
+    name: Aim
+    line: Decide what the website has to achieve and who it must reach
+    steps:
+      - t: Write the objective as an outcome
+        d: A business result, such as three discovery calls a month, not more traffic.
+      - t: Define the person, then the problem
+        d: Who decides, the company they work in and the situation they are in.
+      - t: List the questions they type
+        d: Three to five problems, in the words they would use before they know you.
+    tools: [A one page brief]
+  - n: "02"
+    slug: collect
+    name: Collect
+    line: Build pages that leave a trace when the right person searches
+    steps:
+      - t: One page per buyer problem
+        d: Each page is a net for one kind of signal.
+      - t: Answer with specifics
+        d: Real numbers and comparisons, so Google shows it for that question.
+      - t: Skip generic topics
+        d: Broad pages collect volume from people with no buying problem.
+    tools: [Your website, Search Console]
+  - n: "03"
+    slug: filter
+    name: Filter
+    line: Separate buyer signals from everything else in Search Console
+    steps:
+      - t: Pull every row
+        d: The interface stops at 1,000 rows. The signals are in the ones it hides.
+      - t: Start from problem pages
+        d: Group queries by the page they appeared on.
+      - t: Keep the long and the odd
+        d: One impression queries and AI search follow ups carry the sharpest intent.
+      - t: Name the clusters
+        d: A plain name for each group, tied to your ICP.
+    tools: [Search Console API, Google Sheets]
+  - n: "04"
+    slug: find
+    name: Find
+    line: Turn each signal into the people raising it right now
+    steps:
+      - t: Search for the person
+        d: Describe the post or announcement you want to find, not the keyword.
+      - t: Keep it recent
+        d: The last 30 to 90 days. Older intent has already been acted on.
+      - t: Qualify fit, timing and route
+        d: Log what passes in a sheet. That log becomes the pipeline.
+    tools: [AI search, Google Sheets]
+  - n: "05"
+    slug: engage
+    name: Engage
+    line: Respond where the signal lives, in the form it calls for
+    steps:
+      - t: Match the response to the signal
+        d: A thread reply, a direct message, a short email or a proposal.
+      - t: Bring something useful first
+        d: A number, a comparison or the page you already wrote.
+      - t: Write each message yourself
+        d: Signals are specific. Templates waste them.
+    tools: [LinkedIn, X, Reddit, Email]
+  - n: "06"
+    slug: refine
+    name: Refine
+    line: Feed every conversation back into the website
+    steps:
+      - t: New problems become pages
+        d: Three conversations asking the same thing means a page is missing.
+      - t: Their words become headings
+        d: Rewrite pages in the language buyers used with you.
+      - t: Filter again every month
+        d: Each round brings cleaner signals and warmer conversations.
+    tools: [Your website, Search Console]

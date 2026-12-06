@@ -83,6 +83,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+{%- assign slg_pages = site.pages | where: "layout", "slg" %}{% for sp in slg_pages %}{% if sp.kind != "stage" or site.data.slg.live %}
+
+  <url>
+    <loc>{{ sp.url | absolute_url }}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>{% if sp.kind == "overview" %}0.8{% else %}0.7{% endif %}</priority>
+  </url>
+{%- endif %}{% endfor %}
 {%- for r in site.resources %}{% unless r.status == "soon" %}
 
   <url>
