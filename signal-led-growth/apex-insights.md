@@ -5,49 +5,61 @@ permalink: /signal-led-growth/in-practice/apex-insights/
 title: "Signal-Led Growth in Practice: Apex Insights"
 short: Apex Insights in practice
 h1: Apex Insights.
-dim: From GT3 seat searches to people with the same need.
-lede: GT3 teams have seats to fill, and they need the drivers and sponsors who pay for them. The question was whether the searches Apex Insights collects could show that demand, and point to people who have it now.
-description: How 16 months of Google Search Console data from Apex Insights showed the demand for GT3 seats, and how a search for people with the same need found drivers that teams are publicly looking for.
+dim: From GT3 searches to paying drivers.
+lede: GT3 teams fill their seats with drivers who pay to race and sponsors who fund them. The question was whether Google searches reaching Apex Insights could show that demand, and lead to real drivers and sponsors looking for a seat this season.
+description: How four months of Google search data from Apex Insights showed the demand for GT3 seats, and led to drivers and sponsors that teams are publicly looking for.
 case_study: /work/apex-insights/
 
 # In practice template. Every block below is optional: a stage with no data is left out.
+# Collect and Filter numbers come from Search Console for apexinsights.racing + apexinsights.xyz
+# (real traffic Aug to Dec 2026): 1,107 queries, 6,449 impressions. views = page share of all
+# impressions, buyers = page share of the 23 kept queries (a query can reach several pages).
 stats_flow: true
 stats:
   - n: "1,107"
-    l: searches collected
+    l: searches that found the site
   - n: "23"
-    l: buyer signals after the filter
-  - n: "5"
-    l: people with the same need
-  - n: "5"
-    l: teams asking for them
+    l: searches from likely buyers
+    drop: 98% filtered out
+  - n: Drivers
+    l: and sponsors found in public
+  - n: Teams
+    l: asking for them
 
 brief:
   objective: Help GT3 teams find the people who want their seats.
-  why: Show teams the demand exists, and find people who have it now.
   reach: [Paying drivers, Sponsors]
   serve: GT3 teams
 
 collect:
   heading: The page almost nobody saw held the buyers.
-  text: Google Search Console for apexinsights.racing and the earlier apexinsights.xyz, August 2025 to December 2026. The top queries were broad terms such as "gt3" (598 impressions) and "what is gt3" (317). The team economics page got under 1% of the impressions, but almost every query on it was about cost, pay, prize money or how to get in.
+  caption: Share of every time Google showed the site, and of the 23 buyer searches. Four months of data, August to December 2026.
   pages:
     - path: /what-is-gt3
-      impr: 2084
-      queries: 134
-      note: Generic page, almost no buyer intent
+      label: General guide
+      views: 32
+      buyers: 17
     - path: /what-is-gt3/team-economics
-      impr: 51
-      queries: 39
-      note: Problem page, almost every query from a buyer
+      label: What a seat costs
+      views: 1
+      buyers: 57
       pick: true
 
 filter:
-  heading: Three clusters survived the filter.
-  text: The number after each query is its impressions over 16 months. None of them earned a click.
+  heading: Three groups survived the filter.
+  total: "1,107"
+  kept: "23"
+  kept_pct: 2
+  set_aside: [General interest, Salary curiosity, AI chat fragments]
+  caption: Bar length shows how often Google showed the site for each search. Nobody clicked.
+  kept_n: 23
   clusters:
     - name: Cost of entry
       line: People pricing a GT3 seat or season.
+      want: What a seat or season costs
+      example: how much does it cost to race in gt3
+      chip: Asked in 4 languages
+      pick: true
       queries:
         - { q: "how much does it cost to race in gt3", n: 3 }
         - { q: "how much does it cost to run a gt3 team", n: 2 }
@@ -62,6 +74,8 @@ filter:
         - { q: "цена (Russian)", n: 1 }
     - name: Path in
       line: People working out how to become a GT3 driver.
+      want: How to become a GT3 driver
+      example: how to get a gt3 allocation
       queries:
         - { q: "how to get into gt3 racing", n: 4 }
         - { q: "gt world challenge pro gold silver bronze", n: 2 }
@@ -73,23 +87,25 @@ filter:
         - { q: "futures amateur professional gap", n: 1 }
     - name: Commercial case
       line: People asking whether GT3 is worth the money.
+      want: Whether GT3 is worth the money
+      example: is there money in it
       queries:
         - { q: "gt world challenge prize money", n: 2 }
         - { q: "is it profitable", n: 1 }
         - { q: "is there money in it", n: 1 }
         - { q: "which luxury sports car is the best choice for buyers who value motorsport credibility?", n: 1 }
-  set_aside: Salary searches such as "how much do gt3 drivers make" were set aside as curiosity rather than buying. Fragments such as "yes tell me" and "do both" look like follow up turns from AI search, so they are not signals on their own. None of the queries that survived would appear in a keyword tool as worth targeting.
 
 find:
-  heading: Five people with the same need, right now.
-  text: Search Console shows what people searched, never who. So each cluster became a description of the kind of person who would ask it, given to an AI search tool and kept to recent posts. The people it found are not the searchers. They have the same need, and they said so in public. Only people paying or raising money for a seat, or weighing up a sponsorship, were kept. Drivers chasing a factory drive or a scholarship were left out, because that is not what teams are selling.
+  heading: People looking for a seat or a sponsorship right now.
+  text: Google shows what was searched, never who. Each group became a description, and an AI search found people saying the same thing in public.
   notes:
     - cluster: Cost of entry
       text: Returned articles about GT3 costs, not people asking. Cost questions are answered by content, so content comes back. Describe the person, not the topic.
     - cluster: Commercial case
-      text: Returned mostly drivers pitching sponsorship. Only one business question came back, and it is older than the rest. This cluster needs a sharper description next round.
+      text: Returned mostly drivers pitching sponsorship. Only one business question came back, and it is older than the rest. This group needs a sharper description next round.
   people:
     - name: James Wareing
+      aim: British GT 2027
       who: GT Cup driver in a Ginetta GT4
       said: Working towards competing in the British GT Championship in 2027.
       about: Actively seeking partners and sponsors to fund it
@@ -98,6 +114,7 @@ find:
       date: Nov 2026
       url: https://linkedin.com/in/james-wareing-47ba99399
     - name: A Bronze rated rookie champion
+      aim: British GT4 2027
       who: 2025 Ginetta GT Academy rookie class champion
       said: Seeking team partners and marketing partners to join a professionally-run campaign.
       about: British GT4 in 2027, funded by a group of brand partners
@@ -105,6 +122,7 @@ find:
       source: Shrimpton Racing
       url: https://www.shrimptonracing.com/portfolio/turkington-shrimpton-british-gt4-2027
     - name: A 2025 Italian GT3 champion
+      aim: GT World Challenge Europe 2027
       who: Raising partners on a sponsorship platform
       said: In 2027 I am aiming to start in the GT World Challenge Europe.
       about: Funding a full season seat, 15 races
@@ -113,6 +131,7 @@ find:
       source: findasponsor
       url: https://www.findasponsor.de/sponsoring-profil/?id=1970
     - name: A GT4 European vice champion
+      aim: A step up to GT3 in 2027
       who: First GT3 race in September, a podium on debut
       said: Bring together the budget needed to make our ambitions real.
       about: Raising his 2027 budget, with GT3 as the next step
@@ -122,6 +141,7 @@ find:
       date: Oct 2026
       url: https://www.linkedin.com/feed/update/urn:li:activity:7521462214365507584
     - name: A transport manager
+      aim: Whether sponsorship pays
       who: Asking business owners on LinkedIn
       said: Do you have an expectation of what return you require and how you measure that return?
       about: Whether motorsport sponsorship pays
@@ -132,7 +152,6 @@ find:
 
 engage:
   heading: The same seat, from both ends.
-  text: A separate search looked for teams, and found them asking in public for the same people. Matched loosely, the people with that need line up with the teams asking for them.
   teams:
     - name: Storm Motorsport
       ask: Seeking expressions of interest from funded bronze and silver grade drivers for both GT3 and GT4 opportunities.
@@ -165,15 +184,27 @@ engage:
       date: Oct 2026
       url: https://www.linkedin.com/posts/georgebray46_a-huge-undertaking-and-with-the-wonderful-activity-7518373534381948928-gN9M
   matches:
-    - { person: "James Wareing", why: "Funding a British GT seat for 2027", team: "Storm Motorsport" }
-    - { person: "Bronze rated rookie champion", why: "Funded British GT4 entry, needs a team", team: "Storm Motorsport" }
-    - { person: "2025 Italian GT3 champion", why: "Funding a full GT3 season in 2027", team: "Schubert Motorsport, Koopman Racing" }
-    - { person: "GT4 European vice champion", why: "Raising a budget to step up to GT3", team: "Schubert Motorsport, Mühlner Motorsport" }
-    - { person: "Transport manager", why: "Weighing up whether sponsorship pays", team: "Team RJN, seeking brand partners" }
-  close: Apex's searches showed the demand. The search found people who have it now. Every team on this list is asking, in public, for the kind of people Apex can already name.
+    - { person: "James Wareing", teams: ["Storm Motorsport"] }
+    - { person: "Bronze rated rookie champion", teams: ["Storm Motorsport"] }
+    - { person: "2025 Italian GT3 champion", teams: ["Schubert Motorsport", "Koopman Racing"] }
+    - { person: "GT4 European vice champion", teams: ["Schubert Motorsport", "Mühlner Motorsport"] }
+    - { person: "Transport manager", teams: ["Team RJN"] }
+  close: Every team here is asking, in public, for the kind of people Apex can already name.
 
 # refine: add once conversations have happened.
 #   heading, text, and items: [ { asked, became } ] for questions that became pages.
+
+faq:
+  - q: Where does the search data come from?
+    a: From Google Search Console, a free Google tool that lists every search a website appeared for and how often. It does not need the site to rank first or win the click.
+  - q: Why not use a keyword tool instead?
+    a: Keyword tools only list searches popular enough to measure. Every search that survived the filter here was too small for that, yet each one came from someone pricing a GT3 seat or working out how to get one.
+  - q: Are the people found the same people who searched?
+    a: No. Google never says who searched. The searches describe a need, and an AI search then finds people stating that same need in public, on LinkedIn, team sites and sponsorship platforms.
+  - q: How much data did this need?
+    a: About four months, August to December 2026. That was 1,107 different searches, of which 23 came from likely buyers.
+  - q: Does this work outside motorsport?
+    a: It works wherever buyers search before they buy. The site needs pages built around the problems buyers have, then the same steps, starting with Aim.
 
 lesson: The website's largest audience and its most valuable audience were not the same people. Reading the one page almost nobody saw showed where the business is.
 ---

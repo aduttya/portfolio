@@ -15,7 +15,7 @@ description: Stage two of Signal-Led Growth. Give each buyer problem its own pag
 
 Give each problem from stage one its own page. Answer it properly, with real numbers, comparisons and specifics, so that Google shows it to people asking that question. Each page becomes a net for one kind of signal.
 
-On Apex Insights, a single page on GT3 team economics covers what a season costs, how drivers are paid and where the money comes from. It is one of more than a hundred pages on the site. Over 16 months it gathered queries like these:
+On Apex Insights, a single page on GT3 team economics covers what a season costs, how drivers are paid and where the money comes from. It is one of more than a hundred pages on the site. Over four months it gathered queries like these:
 
 - how much does it cost to run a gt3 team
 - how much does it cost to get into gt3 racing
