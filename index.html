@@ -111,7 +111,7 @@
           <span class="rp-eyebrow">Now</span>
           <h2 id="now-h" class="rp-display">Where I work.</h2>
         </div>
-        <a class="rp-link" href="/about/">About me →</a>
+        <a class="rp-btn rp-line" href="/about/">About me {% include icon.html name="right" %}</a>
       </div>
       <div class="rp-co">
         <div class="rp-co-card">
@@ -163,37 +163,6 @@
     </div>
   </section>
 
-  <!-- Research teaser -->
-  <section class="rp-strip rp-paper" aria-labelledby="study-h">
-    <div class="rp-wrap">
-      <div class="rp-strip-head">
-        <div>
-          <span class="rp-eyebrow">From the latest paper</span>
-          <h2 id="study-h" class="rp-display">I researched how AI decides who to recommend</h2>
-        </div>
-        <a class="rp-btn rp-dark" href="/research/beyond-rankings/">Read the study</a>
-      </div>
-      <div class="rp-strip-grid">
-        <div>
-          <b>The question</b>
-          <p>Buyers are starting to ask AI instead of Google. So I checked whether the two send them to the same companies.</p>
-        </div>
-        <div>
-          <b>What I found</b>
-          <p>They almost never do. On 19 of 27 software searches, AI and Google shared nothing. And AI often gave a different answer to the same question each time it was asked.</p>
-        </div>
-        <div>
-          <b>What I did</b>
-          <p>Built a new way to measure visibility, since a ranking means little when the answer keeps changing, and wrote it up as a research paper.</p>
-        </div>
-      </div>
-      <div class="rp-strip-foot">
-        <a class="rp-link" href="/beyond-rankings-measuring-vendor-visibility-in-ai-driven-discovery.pdf" data-dl-open>Download PDF</a>
-        <a class="rp-link" href="/research/">All research →</a>
-      </div>
-    </div>
-  </section>
-
   <!-- Framework teaser -->
   <section class="rp-strip rp-ink" aria-labelledby="slg-home-h">
     <div class="rp-wrap">
@@ -219,6 +188,37 @@
       </div>
       <div class="rp-strip-foot">
         <a class="rp-btn" href="/signal-led-growth/">Explore Signal-Led Growth</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research teaser -->
+  <section class="rp-strip rp-paper" aria-labelledby="study-h">
+    <div class="rp-wrap">
+      <div class="rp-strip-head">
+        <div>
+          <span class="rp-eyebrow">From the latest paper</span>
+          <h2 id="study-h" class="rp-display">I researched how AI decides who to recommend</h2>
+        </div>
+        <a class="rp-btn rp-dark" href="/research/beyond-rankings/">Read the study</a>
+      </div>
+      <div class="rp-strip-grid">
+        <div>
+          <b>The question</b>
+          <p>Buyers are starting to ask AI instead of Google. So I checked whether the two send them to the same companies.</p>
+        </div>
+        <div>
+          <b>What I found</b>
+          <p>They almost never do. On 19 of 27 software searches, AI and Google shared nothing. And AI often gave a different answer to the same question each time it was asked.</p>
+        </div>
+        <div>
+          <b>What I did</b>
+          <p>Built a new way to measure visibility, since a ranking means little when the answer keeps changing, and wrote it up as a research paper.</p>
+        </div>
+      </div>
+      <div class="rp-strip-foot">
+        <a class="rp-btn rp-line" href="/beyond-rankings-measuring-vendor-visibility-in-ai-driven-discovery.pdf" data-dl-open>Download PDF</a>
+        <a class="rp-btn rp-line" href="/research/">All research {% include icon.html name="right" %}</a>
       </div>
     </div>
   </section>
@@ -253,7 +253,7 @@
           <span class="rp-eyebrow">Writing</span>
           <h2 id="writing-h" class="rp-display">Latest thinking.</h2>
         </div>
-        <a class="rp-link" href="/blog/">All posts →</a>
+        <a class="rp-btn rp-line" href="/blog/">All posts {% include icon.html name="right" %}</a>
       </div>
       <div class="rp-rows">
         {%- for post in site.posts limit:3 %}

@@ -86,7 +86,7 @@
           {%- endif %}
           <p class="rp-meta"><time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %b %Y" }}</time> &middot; {{ read_time }} min</p>
         </div>
-        <a class="rp-btn rp-dark" href="{{ latest.url }}" aria-label="Read {{ latest.title | escape }}">Read {% include icon.html name="arrow" %}</a>
+        <a class="rp-btn rp-dark" href="{{ latest.url }}" aria-label="Read {{ latest.title | escape }}">Read {% include icon.html name="right" %}</a>
       </div>
     </div>
   </section>

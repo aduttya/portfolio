@@ -292,7 +292,9 @@ main > section:first-child { --off: var(--hdr-off); }
 
 .rp-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .rp-sec-head h2 { margin-top: 18px; font-size: clamp(28px, 3.2vw, 40px); }
-.rp-sec-head .rp-link { white-space: nowrap; }
+.rp-sec-head .rp-link, .rp-sec-head .rp-btn { white-space: nowrap; flex: none; }
+.rp-btn:hover svg { transform: translateX(2px); }
+.rp-btn svg { transition: transform .2s; }
 
 .rp-arrows { display: flex; gap: 8px; }
 .rp-arrows[hidden] { display: none; }
@@ -340,7 +342,8 @@ main > section:first-child { --off: var(--hdr-off); }
 .rp-result b { font-variation-settings: var(--sub); color: var(--rust); }
 .rp-go { margin-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-variation-settings: "wdth" 100, "wght" 600; }
 .rp-go svg { width: 12px; height: 12px; transition: transform .2s; }
-a:hover .rp-go svg { transform: translate(2px, -2px); }
+a:hover .rp-go svg { transform: translateX(2px); }
+a[target="_blank"]:hover .rp-go svg { transform: translate(2px, -2px); }
 a.rp-gcard:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* Single featured card (one paper): cover left, text right. */
@@ -480,7 +483,7 @@ a.rp-paperband-in:hover h2 { text-decoration: underline; text-underline-offset: 
 .rp-strip-grid a h3 { margin-top: 12px; font-size: 20px; line-height: 1.2; font-variation-settings: var(--sub); }
 .rp-strip-grid a p { font-size: 15px; color: var(--ink-2); font-variation-settings: "wdth" 100, "wght" 410; }
 .rp-strip-grid a:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.rp-strip-foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.rp-strip-foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
 /* Dark strip variant (Signal-Led Growth teaser on home). */
 .rp-strip.rp-ink .rp-strip-grid { border-top-color: var(--bone-rule); }
 .rp-strip.rp-ink .rp-strip-grid > * + * { border-left-color: var(--bone-rule); }
@@ -531,6 +534,7 @@ a.rp-paperband-in:hover h2 { text-decoration: underline; text-underline-offset: 
 .rp-ar svg { width: 12px; height: 12px; transition: transform .2s; }
 a.rp-row:hover .rp-ar { background: var(--ink); color: var(--bone); }
 a.rp-row:hover .rp-ar svg { transform: translate(1px, -1px); }
+a.rp-row:hover .rp-ar-in svg { transform: translateX(2px); }
 a.rp-row:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .rp-year { padding: 28px 0 10px; border-bottom: 1px solid var(--ink-veil); }
 .rp-year:first-child { padding-top: 18px; }

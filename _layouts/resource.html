@@ -148,7 +148,7 @@
         <a class="rp-dl rp-mini-link" href="{{ pil.url }}">
           <small>Part of</small>
           <strong>{{ pil.short_title | default: pil.title }}</strong>
-          <span class="rp-go">Read the story {% include icon.html name="arrow" %}</span>
+          <span class="rp-go">Read the story {% include icon.html name="right" %}</span>
         </a>
         {%- endif %}
         {%- endif %}
@@ -163,7 +163,7 @@
       <div class="rp-rel-top">
         <div class="rp-sec-head">
           <h2 id="rel-h" class="rp-display">More resources</h2>
-          <a class="rp-link" href="/resources/">All resources →</a>
+          <a class="rp-btn rp-line" href="/resources/">All resources {% include icon.html name="right" %}</a>
         </div>
         <div class="rp-res-grid">
           {%- for r in others limit: 3 %}{% include resource-card.html r=r %}{% endfor %}

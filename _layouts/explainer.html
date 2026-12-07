@@ -103,14 +103,14 @@
         <a class="rp-xp-go" href="{{ page.next_url }}">
           <span class="rp-eyebrow">{{ page.next_label | default: "Next explainer" }}</span>
           <strong>{{ page.next_title }}</strong>
-          <span class="rp-go">Open {% include icon.html name="arrow" %}</span>
+          <span class="rp-go">Open {% include icon.html name="right" %}</span>
         </a>
         {%- endif %}
         {%- if page.post_url %}
         <a class="rp-xp-go" href="{{ page.post_url }}">
           <span class="rp-eyebrow">Read the essay</span>
           <strong>{{ page.post_title }}</strong>
-          <span class="rp-go">Read {% include icon.html name="arrow" %}</span>
+          <span class="rp-go">Read {% include icon.html name="right" %}</span>
         </a>
         {%- endif %}
       </nav>
