@@ -6,4 +6,7 @@
   gtag('js', new Date());
 
   gtag('config', '{{ site.google_analytics }}');
+{%- if page.url == '/404.html' %}
+  gtag('event', 'page_not_found', { missing_path: location.pathname, referrer: document.referrer });
+{%- endif %}
 </script>

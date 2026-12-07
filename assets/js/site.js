@@ -8,6 +8,11 @@ var PAPER_PDF = '/beyond-rankings-measuring-vendor-visibility-in-ai-driven-disco
 var DL_KEY = 'aduttya_dl';
 var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* GA4 event, a no-op when the tag is missing (local dev, blockers). Never send emails or other PII. */
+function track(name, params) {
+  try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {}
+}
+
 function store(get, val) {
   try {
     if (get) return localStorage.getItem(DL_KEY) === '1';
@@ -69,6 +74,7 @@ function store(get, val) {
       var email = (input.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         if (err) err.textContent = 'Please enter a valid email address.';
+        track('gate_error', { item: gate.getAttribute('data-item') || 'beyond-rankings' });
         input.setAttribute('aria-invalid', 'true');
         input.focus();
         return;
@@ -88,6 +94,13 @@ function store(get, val) {
       }
 
       var notify = gate.hasAttribute('data-notify');
+      var optEl = form.querySelector('input[name=opt_in]');
+      track('generate_lead', {
+        item: gate.getAttribute('data-item') || 'beyond-rankings',
+        gate_type: notify ? 'waitlist' : 'download',
+        opt_in: optEl && optEl.checked ? 'yes' : 'no',
+        in_modal: gate.closest('#rp-modal') ? 'yes' : 'no'
+      });
       if (!notify) store(false, '1');
       document.querySelectorAll('[data-gate]').forEach(function (g) {
         if (g === gate || (!notify && !g.hasAttribute('data-notify'))) g.setAttribute('data-state', 'done');
@@ -115,6 +128,7 @@ function store(get, val) {
   }
   function open(trigger) {
     last = trigger;
+    track('gate_open', { link_text: (trigger.textContent || '').trim().slice(0, 100) });
     m.classList.add('rp-open');
     m.setAttribute('aria-hidden', 'false');
     document.body.classList.add('rp-lock');
@@ -308,8 +322,10 @@ function store(get, val) {
   var KEY = 'cx-pop-closed';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
   pop.hidden = false;
+  var seen = false;
   var io = new IntersectionObserver(function (entries) {
     pop.classList.toggle('is-in', entries[0].isIntersecting);
+    if (entries[0].isIntersecting && !seen) { seen = true; track('contact_popup_view'); }
   }, { threshold: 0.15 });
   io.observe(foot);
   pop.querySelector('[data-cx-close]').addEventListener('click', function () {
@@ -344,4 +360,88 @@ function store(get, val) {
       show('Email copied. ' + addr);
     }, function () {});
   });
+})();
+
+/* ── Analytics: clicks, scroll depth and read-through. GA4 enhanced measurement
+      already sends page_view, scroll (90%), outbound click, file_download and
+      form events; this adds what it can't see. ── */
+(function () {
+  function where(el) {
+    if (el.closest('#rp-modal')) return 'modal';
+    if (el.closest('[data-cx-pop]')) return 'contact_popup';
+    if (el.closest('.hdr')) return 'header';
+    if (el.closest('.ft')) return 'footer';
+    if (el.closest('[data-toc]')) return 'toc';
+    var sec = el.closest('section[id], [id]');
+    return sec && sec.id ? sec.id : 'body';
+  }
+  function label(el) {
+    return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  }
+  var CONTACT = { 'linkedin.com': 'linkedin', 'x.com': 'x', 'twitter.com': 'x', 'github.com': 'github' };
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a[href], button');
+    if (!el) return;
+    var loc = where(el), text = label(el);
+
+    if (el.tagName === 'BUTTON') {
+      if (el.type === 'submit') return; /* gate forms send generate_lead */
+      var rail = el.closest('[data-rail]');
+      track(rail ? 'carousel_nav' : 'button_click', { link_text: text, location: loc });
+      return;
+    }
+
+    var href = el.getAttribute('href') || '';
+    if (/^mailto:/i.test(href)) { track('contact_click', { method: 'email', location: loc }); return; }
+    var url;
+    try { url = new URL(href, location.href); } catch (x) { return; }
+    var host = url.hostname.replace(/^www\./, '');
+    var params = { link_text: text, link_url: url.href, location: loc };
+
+    if (host !== location.hostname.replace(/^www\./, '')) {
+      if (CONTACT[host] && loc === 'footer') track('contact_click', { method: CONTACT[host], location: loc });
+      return; /* other outbound clicks: enhanced measurement */
+    }
+    if (el.hasAttribute('download') || /\.pdf$/i.test(url.pathname)) return; /* file_download */
+    if (loc === 'toc') { track('toc_click', params); return; }
+    if (el.classList.contains('rp-btn')) { track('cta_click', params); return; }
+    if (loc === 'header' || loc === 'footer') { track('nav_click', params); return; }
+    if (url.pathname === location.pathname && url.hash) { track('anchor_click', params); return; }
+    track('internal_link_click', params);
+  });
+
+  /* Sliders and other controls (explainers) */
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches('input[type=range], select')) return;
+    track('control_change', { control: el.getAttribute('aria-label') || el.id || el.name || 'control', value: String(el.value), location: where(el) });
+  });
+
+  /* Scroll depth at 25/50/75 (enhanced measurement already sends 90) */
+  var marks = [25, 50, 75], hit = {};
+  function depth() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    marks.forEach(function (m) {
+      if (pct >= m && !hit[m]) { hit[m] = true; track('scroll_depth', { percent_scrolled: m }); }
+    });
+  }
+  window.addEventListener('scroll', depth, { passive: true });
+
+  /* Read-through: the end of a post or explainer came into view */
+  var body = document.querySelector('[data-toc-src]');
+  if (body && 'IntersectionObserver' in window) {
+    var end = document.createElement('div');
+    end.setAttribute('aria-hidden', 'true');
+    body.appendChild(end);
+    var t0 = Date.now();
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      track('article_complete', { seconds_to_complete: Math.round((Date.now() - t0) / 1000) });
+    });
+    io.observe(end);
+  }
 })();
