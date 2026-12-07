@@ -1857,3 +1857,17 @@ body.rp-lock { overflow: hidden; }
   .slp-more ul { padding: 0 18px 18px; }
   .slp-rows-x { flex-direction: column; align-items: flex-start; }
 }
+
+/* Email copied toast (site.js) */
+.rp-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 1000;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  padding: 12px 20px; border-radius: 999px;
+  background: var(--ink); color: var(--bone);
+  font-size: 14px; font-variation-settings: "wdth" 100, "wght" 500;
+  box-shadow: 0 8px 24px var(--shade-20);
+  transition: opacity .2s, transform .2s var(--ease);
+  max-width: calc(100vw - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .rp-toast { transition: opacity .2s; transform: translate(-50%, 0); } }

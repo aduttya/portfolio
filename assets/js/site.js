@@ -319,3 +319,29 @@ function store(get, val) {
     setTimeout(function () { pop.hidden = true; }, 300);
   });
 })();
+
+/* ── Email links: mailto does nothing without a mail app, so also copy the address and say so ── */
+(function () {
+  var toast, timer;
+  function show(msg) {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'rp-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('is-on'); }, 4000);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || !navigator.clipboard) return;
+    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    navigator.clipboard.writeText(addr).then(function () {
+      show('Email copied. ' + addr);
+    }, function () {});
+  });
+})();
