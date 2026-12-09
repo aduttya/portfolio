@@ -77,3 +77,60 @@ stages:
       - t: Filter again every month
         d: Each round brings cleaner signals and warmer conversations.
     tools: [Your website, Search Console]
+
+# Proposal pages (_layouts/proposal.html). Shared by every prospect page; a page can
+# override weeks, give or get in its own front matter.
+# places / taken drive "N places left" and the apply buttons. When taken reaches
+# places the page switches to a waitlist.
+pilot:
+  length: 4 weeks
+  places: 3
+  taken: 0
+  why: Taking on three startups this round to build public case studies.
+  weeks:
+    - n: Week 1
+      t: Analyse
+      d: Agree the goal and who to reach, then see who already finds you and how.
+      call: Kickoff call
+      out: A clear view of who finds you today
+    - n: Week 2
+      t: Find the people
+      d: Searches from likely buyers become a picture of who is asking. Then the real people behind them, found where they talk in public.
+      out: Real people, and where to reach them
+    - n: Week 3
+      t: Engage
+      d: Each person comes with where to find them and what to say first. You reach them, in your own voice.
+      call: Check in call
+      out: Your first conversations
+    - n: Week 4
+      t: Refine and review
+      d: What the conversations teach sharpens the search. A final call to review the results and what they point to next.
+      call: Review call
+      out: Results, and a clear next step
+  note: Most sites need around three months before buyers come steadily. The week 1 analysis shows what yours needs, and we decide together how far to take it.
+  give:
+    - Read-only access to Google Search Console
+    - Three calls of 30 minutes each
+    - About an hour a week to reach the people found
+    - Permission to publish the results once you approve them, and a short quote
+  get:
+    - Real people looking for what you sell, and where to reach them
+    - What to say first to each one
+    - A review of what worked and where to go next
+    - Your startup featured in a public case study
+  fit:
+    - B2B SaaS or an AI startup selling to businesses
+    - Google Search Console set up for at least three months
+    - A founder or team member who can hold conversations every week
+  not_fit:
+    - Consumer or B2C products
+    - No one with time to talk to the people found
+  faq:
+    - q: Why is it free?
+      a: Each pilot becomes a public case study. That is the payment.
+    - q: Is my data safe?
+      a: Search Console access is read-only and you can remove it any time. Nothing is published until you approve it.
+    - q: What happens after four weeks?
+      a: We look at the results together and talk about what comes next. There is no obligation to continue.
+    - q: How are places chosen?
+      a: By fit first. Applications are read as they arrive, so earlier is better.
